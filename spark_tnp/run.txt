@@ -1,0 +1,37 @@
+tnp_fitter flatten muon generalTracks Z Run2016_UL_HIPM TagAndProbeCode/configs/muon_FlyingTop2016pre.json --baseDir ./FlyingTop2016pre
+tnp_fitter fit muon     generalTracks Z Run2016_UL_HIPM TagAndProbeCode/configs/muon_FlyingTop2016pre.json --baseDir ./FlyingTop2016pre
+tnp_fitter prepare muon generalTracks Z Run2016_UL_HIPM TagAndProbeCode/configs/muon_FlyingTop2016pre.json --baseDir ./FlyingTop2016pre
+
+tnp_fitter flatten muon generalTracks Z Run2016_UL TagAndProbeCode/configs/muon_FlyingTop2016.json --baseDir ./FlyingTop2016post
+tnp_fitter fit muon     generalTracks Z Run2016_UL TagAndProbeCode/configs/muon_FlyingTop2016.json --baseDir ./FlyingTop2016post
+tnp_fitter prepare muon generalTracks Z Run2016_UL TagAndProbeCode/configs/muon_FlyingTop2016.json --baseDir ./FlyingTop2016post
+
+tnp_fitter flatten muon generalTracks Z Run2017_UL TagAndProbeCode/configs/muon_FlyingTop2017.json --baseDir ./FlyingTop2017
+tnp_fitter fit muon     generalTracks Z Run2017_UL TagAndProbeCode/configs/muon_FlyingTop2017.json --baseDir ./FlyingTop2017
+tnp_fitter prepare muon generalTracks Z Run2017_UL TagAndProbeCode/configs/muon_FlyingTop2017.json --baseDir ./FlyingTop2017
+
+tnp_fitter flatten muon generalTracks Z Run2018_UL TagAndProbeCode/configs/muon_FlyingTop2018.json --baseDir ./FlyingTop2018
+tnp_fitter fit muon     generalTracks Z Run2018_UL TagAndProbeCode/configs/muon_FlyingTop2018.json --baseDir ./FlyingTop2018
+tnp_fitter prepare muon generalTracks Z Run2018_UL TagAndProbeCode/configs/muon_FlyingTop2018.json --baseDir ./FlyingTop2018
+
+tnp_fitter flatten muon generalTracks Z Run2022 TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022pre
+tnp_fitter fit muon     generalTracks Z Run2022 TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022pre
+tnp_fitter prepare muon generalTracks Z Run2022 TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022pre
+
+tnp_fitter flatten muon generalTracks Z Run2022_EE TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022post
+tnp_fitter fit muon     generalTracks Z Run2022_EE TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022post
+tnp_fitter prepare muon generalTracks Z Run2022_EE TagAndProbeCode/configs/muon_FlyingTop2022.json --baseDir ./FlyingTop2022post
+
+tnp_fitter flatten muon generalTracks Z Run2023 TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023pre
+tnp_fitter fit muon     generalTracks Z Run2023 TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023pre
+tnp_fitter prepare muon generalTracks Z Run2023 TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023pre
+
+tnp_fitter flatten muon generalTracks Z Run2023_BPix TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023post
+tnp_fitter fit muon     generalTracks Z Run2023_BPix TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023post
+tnp_fitter prepare muon generalTracks Z Run2023_BPix TagAndProbeCode/configs/muon_FlyingTop2023.json --baseDir ./FlyingTop2023post
+
+tnp_fitter flatten muon generalTracks Z Run2024 TagAndProbeCode/configs/muon_FlyingTop2024.json --baseDir ./FlyingTop2024
+tnp_fitter fit muon     generalTracks Z Run2024 TagAndProbeCode/configs/muon_FlyingTop2024.json --baseDir ./FlyingTop2024
+tnp_fitter prepare muon generalTracks Z Run2024 TagAndProbeCode/configs/muon_FlyingTop2024.json --baseDir ./FlyingTop2024
+
+

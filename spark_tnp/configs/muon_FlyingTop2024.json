@@ -1,0 +1,70 @@
+{
+    "efficiencies": [
+        ["TightID", "TrackerMuons"],
+        ["MiniIsoTight","TightID"],
+        ["HLTIsoMu24","MiniIsoTight and TightID"]
+    ],
+    "selection": "tag_tightId==1 and tag_pt>26 and tag_abseta<2.4 and tag_HLTIsoMu24==1 and tag_PFIso<0.2 and pair_probeMultiplicity and (!probe_isDuplicated) and IP_cuts",
+    "definitions": {
+	"IP_cuts": "abs(tag_dz-probe_dz)<0.5 and abs(tag_dz) < 0.5 and abs(probe_dz) < 0.5 and abs(tag_dxy) < 0.2 and abs(probe_dxy) < 0.2",
+	"tag_PFIso": "tag_pfRelIso04_all",
+        "probe_abseta": "abs(probe_eta)",
+        "tag_abseta": "abs(tag_eta)",
+        "TrackerMuons": "probe_isTracker == 1",
+        "TightID": "probe_tightId == 1",
+        "MiniIsoTight": "probe_miniIsoId >= 3",
+        "HLTIsoMu24": "probe_HLTIsoMu24 == 1"
+    },
+    "binning": {
+        "pt": [15, 20, 25, 30, 40, 50, 60, 120, 200],
+        "abseta": [0, 0.9, 1.2, 2.1, 2.4],
+        "eta": [-2.4, -2.1, -1.6, -1.2, -0.9, -0.3, -0.2, 0.2, 0.3, 0.9, 1.2, 1.6, 2.1, 2.4],
+        "mass": "np.array(range(60*4, 140*4+1)) * 0.25",
+        "mcMass": "np.array(range(60*4, 140*4+1)) * 0.25"
+    },
+    "variables": {
+        "pt": {"variable": "probe_pt", "pretty": "p_{T} (GeV)"},
+        "abseta": {"variable": "probe_abseta", "pretty": "|#eta|"},
+        "eta": {"variable": "probe_eta", "pretty": "#eta"},
+        "mass": {"variable": "pair_mass", "pretty": "m(#mu#mu) (GeV)"},
+        "mcMass": {"variable": "pair_mass", "pretty": "m(#mu#mu) (GeV)"}
+    },
+    "fitVariable": "mass",
+    "fitVariableGen": "mcMass",
+    "binVariables": [
+        ["abseta", "pt"]
+    ],
+    "shifts": {
+        "TagIsoUp": {
+            "selection": "tag_tightId==1 and tag_pt>26 and tag_abseta<2.4 and tag_HLTIsoMu24==1 and tag_PFIso<0.3 and pair_probeMultiplicity and (!probe_isDuplicated) and IP_cuts"
+        },
+        "TagIsoDown": {
+            "selection": "tag_tightId==1 and tag_pt>26 and tag_abseta<2.4 and tag_HLTIsoMu24==1 and tag_PFIso<0.1 and pair_probeMultiplicity and (!probe_isDuplicated) and IP_cuts"
+        }
+    },
+    "fitShifts": {
+	"AltSig": {"fitType": "AltSig"},
+        "AltBkg": {"fitType": "AltBkg"},
+        "tagIsoUp": {"shiftType": "tagIsoUp", "inType": "TagIsoUp"},
+        "tagIsoDown": {"shiftType": "tagIsoDown", "inType": "TagIsoDown"},
+        "massBinUp": {"shiftType": "massBinUp"},
+        "massBinDown": {"shiftType": "massBinDown"},
+        "massRangeUp": {"shiftType": "massRangeUp"},
+        "massRangeDown": {"shiftType": "massRangeDown"}
+    },
+    "systematics" : {
+        "SF": {
+            "fitTypes": ["AltSig","AltBkg"],
+            "shiftTypes": ["tagIso","massBin","massRange"]
+        },
+        "dataEff": {
+            "fitTypes": ["AltSig","AltBkg"],
+            "shiftTypes": ["tagIso","massBin","massRange"]
+        },
+        "mcEff": {
+            "fitTypes": [],
+            "shiftTypes": ["tagIso","massBin","massRange"]
+        }
+    }
+}
+
